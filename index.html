@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" data-version="2026.12.14-1833" data-kit="2026.12.10b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shop Book</title>
+<meta name="description" content="Garage and range log: vehicle service, parts, specs and mods, plus guns and their target pictures.">
+<meta name="theme-color" content="#1E2124">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Shop Book">
+<!-- Keep this "black" (solid). The see-through setting ("black-translucent") makes iOS cut a Home Screen app off
+     62 pt short, so the bottom floats above the screen edge. An installed app keeps the setting it was added with. -->
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&family=Special+Elite&family=Kalam:wght@700&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="screen" id="screen">
+  <div class="appbar">
+    <div class="appbar-top">
+      <div class="brand"><b>Shop Book</b><small id="subLine">&nbsp;</small></div>
+      <button type="button" class="savedpill" id="savedPill"><span class="dot"></span><span id="savedText">Saved on phone</span></button>
+    </div>
+    <div class="switch" id="sw" role="group" aria-label="Garage or range">
+      <i aria-hidden="true"></i>
+      <button type="button" id="tabGarage" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Garage</button>
+      <button type="button" id="tabRange" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Range</button>
+    </div>
+  </div>
+
+  <!-- Garage: a pegboard with a note card per vehicle; a vehicle opens on a clipboard -->
+  <div class="view mode" id="viewGarage">
+    <div class="board" aria-hidden="true"></div>
+    <div class="scroll" id="garageScroll"></div>
+    <button type="button" class="btn btn-main fab" id="garageFab">+ Vehicle</button>
+  </div>
+
+  <!-- Range: a second pegboard with the guns hanging on hooks; a gun opens on a clipboard -->
+  <div class="view mode" id="viewRange" hidden>
+    <div class="board range" aria-hidden="true"></div>
+    <div class="scroll" id="rangeScroll"></div>
+    <button type="button" class="btn btn-main fab" id="rangeFab">+ Gun</button>
+  </div>
+
+  <div class="view" id="viewBackup" hidden></div>
+
+  <input type="file" id="picPick" accept="image/*" multiple hidden>
+  <input type="file" id="backupFile" accept="application/json,.json" hidden>
+
+  <div class="boot" id="boot"><b>Shop Book</b><span>Opening…</span></div>
+</div>
+<script>
+// The offline copy. A browser that refuses service workers (some viewers, localhost in the browser pane) just runs online.
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(e => console.warn("offline copy not set up:", e));
+</script>
+<script src="app.js"></script>
+</body>
+</html>
