@@ -5,7 +5,7 @@
    "shopbook"), and an update never touches them.
    Every cache name starts with "shopbook-". All the Book apps share one website (dmw314159-jpg.github.io), so a
    shared name would let one app delete another app's offline copy. */
-const VERSION = "2026.12.14-1833";
+const VERSION = "2026.12.16-2149";
 const CACHE = "shopbook-" + VERSION;
 const FONTS = "shopbook-fonts"; // Google Fonts, if the app adds any, cached the first time they load
 const FILES = [
